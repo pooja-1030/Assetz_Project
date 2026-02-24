@@ -61,8 +61,42 @@
         }
 
         @media (max-width: 768px) {
+            .privacy-page {
+                padding: 6rem 0 3rem;
+            }
+
             .privacy-card {
                 padding: 2.5rem 1.5rem;
+                border-radius: var(--radius-md);
+            }
+
+            .privacy-header {
+                margin-bottom: 2rem;
+            }
+
+            .privacy-content h2 {
+                font-size: 1.3rem;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .privacy-page {
+                padding: 5rem 0 2rem;
+            }
+
+            .privacy-card {
+                padding: 2rem 1.25rem;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            .section__title {
+                font-size: 2rem;
+            }
+
+            .privacy-header {
+                text-align: left;
             }
         }
     </style>
