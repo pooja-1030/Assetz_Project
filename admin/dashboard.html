@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Assetz Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-body">
+    <div id="loadingOverlay" class="loading-overlay">Checking session...</div>
+
+    <aside class="sidebar">
+        <div class="sidebar__brand">
+            Assetz Admin
+        </div>
+        <nav class="sidebar__nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">Dashboard</a>
+            <a href="#enquiries" class="nav-item" data-section="enquiries">Enquiries</a>
+            <a href="#content" class="nav-item" data-section="content">Site Content</a>
+            <a href="#pricing" class="nav-item" data-section="pricing">Pricing</a>
+            <a href="#amenities" class="nav-item" data-section="amenities">Amenities</a>
+            <a href="#settings" class="nav-item" data-section="settings">Settings</a>
+            <button id="logoutBtn" class="nav-item logout">Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 id="sectionTitle">Dashboard</h1>
+            <div class="user-profile">
+                <span id="adminEmail">admin@assetz.com</span>
+            </div>
+        </header>
+
+        <div id="dashboardSection" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Enquiries</h3>
+                    <div class="stat-value" id="totalEnquiries">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>New Today</h3>
+                    <div class="stat-value" id="newEnquiries">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Site Views</h3>
+                    <div class="stat-value">Coming Soon</div>
+                </div>
+            </div>
+
+            <div class="recent-enquiries card">
+                <div class="card-header">
+                    <h2>Recent Enquiries</h2>
+                    <a href="#enquiries" class="view-all">View All</a>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentEnquiriesList">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="enquiriesSection" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Manage Enquiries</h2>
+                    <button id="exportCsv" class="btn btn--sm">Export CSV</button>
+                </div>
+                <div class="filter-bar">
+                    <input type="text" id="enquirySearch" placeholder="Search by name or email...">
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Interest</th>
+                            <th>Source</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fullEnquiriesList">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="contentSection" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Site Project Content</h2>
+                    <button id="saveContent" class="btn btn--sm">Save Changes</button>
+                </div>
+                <div class="form-container" style="padding: 2rem;">
+                    <form id="contentForm" class="admin-form">
+                        <div class="form-group">
+                            <label>Hero Main Title</label>
+                            <input type="text" name="main_title" data-key="main_title">
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Subtitle</label>
+                            <input type="text" name="subtitle" data-key="subtitle">
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Starting Price</label>
+                            <input type="text" name="price_starting" data-key="price_starting">
+                        </div>
+                        <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border);">
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="text" name="phone" data-key="phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="text" name="email" data-key="email">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="pricingSection" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Unit Configurations</h2>
+                    <button id="addPricing" class="btn btn--sm">+ Add New</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Area (Sq.Ft)</th>
+                            <th>Price</th>
+                            <th>Featured</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricingList">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="./admin.js"></script>
+</body>
+
+</html>

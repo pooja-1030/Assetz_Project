@@ -18,6 +18,75 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
+// ── DYNAMIC CONTENT FETCHING ──
+
+async function loadDynamicContent() {
+  try {
+    // 1. Fetch Site Text
+    const { data: contentData } = await supabase.from('site_content').select('*');
+    if (contentData) {
+      applySiteContent(contentData);
+    }
+
+    // 2. Fetch Pricing Tables
+    const { data: pricingData } = await supabase.from('pricing_configs').select('*').order('created_at', { ascending: true });
+    if (pricingData && pricingData.length > 0) {
+      renderDynamicPricing(pricingData);
+    }
+  } catch (err) {
+    console.error('Failed to load dynamic content:', err);
+  }
+}
+
+function applySiteContent(data) {
+  const contentMap = data.reduce((acc, item) => ({ ...acc, [item.key]: item.value }), {});
+
+  // Hero
+  if (contentMap.main_title) {
+    const heroTitle = document.querySelector('.hero__title');
+    if (heroTitle) heroTitle.innerHTML = contentMap.main_title.replace('Yelahanka', '<em>Yelahanka</em>');
+  }
+  if (contentMap.subtitle) {
+    const heroSub = document.querySelector('.hero__subtitle');
+    if (heroSub) heroSub.textContent = contentMap.subtitle;
+  }
+  if (contentMap.price_starting) {
+    const pricePill = document.querySelector('.hero__pills .pill:first-child');
+    if (pricePill) pricePill.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+      </svg>
+      ${contentMap.price_starting}
+    `;
+  }
+
+  // Footer/Contact
+  if (contentMap.phone) {
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+      link.href = `tel:${contentMap.phone.replace(/\s/g, '')}`;
+      link.textContent = contentMap.phone;
+    });
+  }
+}
+
+function renderDynamicPricing(configs) {
+  const pricingCardsContainer = document.querySelector('.pricing__cards');
+  if (!pricingCardsContainer) return;
+
+  pricingCardsContainer.innerHTML = configs.map(c => `
+    <div class="pricing__card ${c.is_featured ? 'pricing__card--silver' : ''}">
+      <div class="pricing__type">${c.type}</div>
+      <div class="pricing__sqft">${c.sqft}</div>
+      <div class="pricing__amount">${c.price}</div>
+      <div class="pricing__note">Construction Linked Plan</div>
+      <a href="#contact" class="btn ${c.is_featured ? 'btn--silver' : 'btn--outline'} btn--sm" style="width:100%">Enquire</a>
+    </div>
+  `).join('');
+}
+
+// Initialize dynamic content
+loadDynamicContent();
+
 /* ── MOBILE NAV ── */
 const hamburger = document.getElementById('hamburger');
 const mobileNav = document.getElementById('mobileNav');

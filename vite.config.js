@@ -9,6 +9,8 @@ export default defineConfig({
       input: {
         main: 'index.html',
         privacy: 'privacy.html',
+        admin: 'admin/index.html',
+        dashboard: 'admin/dashboard.html',
       },
     },
   },
